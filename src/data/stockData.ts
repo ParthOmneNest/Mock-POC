@@ -1,4 +1,74 @@
-import type {Stock} from '../types/stock.types'
+import type { Holding, Stock } from '../types/stock.types';
+
+export const holdings: Holding[] = [
+    { 
+        id: 'h1', 
+        symbol: 'AAPL', 
+        qty: 10, 
+        avgPrice: 185.50, 
+        ltp: 264.58, 
+        investedValue: 1855.00, 
+        currentValue: 2645.80, 
+        pnl: 790.80, 
+        pnlPct: 42.63 
+    },
+    { 
+        id: 'h2', 
+        symbol: 'NVDA', 
+        qty: 25, 
+        avgPrice: 145.00, 
+        ltp: 189.82, 
+        investedValue: 3625.00, 
+        currentValue: 4745.50, 
+        pnl: 1120.50, 
+        pnlPct: 30.91 
+    },
+    { 
+        id: 'h3', 
+        symbol: 'MSFT', 
+        qty: 8, 
+        avgPrice: 385.10, 
+        ltp: 397.23, 
+        investedValue: 3080.80, 
+        currentValue: 3177.84, 
+        pnl: 97.04, 
+        pnlPct: 3.15 
+    },
+    { 
+        id: 'h4', 
+        symbol: 'JPM', 
+        qty: 20, 
+        avgPrice: 194.00, 
+        ltp: 310.79, 
+        investedValue: 3880.00, 
+        currentValue: 6215.80, 
+        pnl: 2335.80, 
+        pnlPct: 60.20 
+    },
+    { 
+        id: 'h5', 
+        symbol: 'TSLA', 
+        qty: 5, 
+        avgPrice: 260.00, 
+        ltp: 411.82, 
+        investedValue: 1300.00, 
+        currentValue: 2059.10, 
+        pnl: 759.10, 
+        pnlPct: 58.39 
+    },
+    { 
+        id: 'h6', 
+        symbol: 'GOOGL', 
+        qty: 5, 
+        avgPrice: 165.00, 
+        ltp: 314.98, 
+        investedValue: 825.00, 
+        currentValue: 1574.90, 
+        pnl: 749.90, 
+        pnlPct: 90.90 
+    }
+];
+
 export const stocks: Stock[] = [
     // --- Technology (Existing 1-5) ---
     { id: '1', symbol: 'AAPL', name: 'Apple Inc.', price: 264.58, change: 2.15, changePct: 1.54, volume: 42_070_000, marketCap: 3_880_000_000_000, sector: 'Technology' },
@@ -64,4 +134,3 @@ export const stocks: Stock[] = [
     { id: '49', symbol: 'AMD', name: 'Advanced Micro Devices', price: 156.40, change: 2.10, changePct: 1.36, volume: 45_000_000, marketCap: 252_000_000_000, sector: 'Technology' },
     { id: '50', symbol: 'INTC', name: 'Intel Corp.', price: 22.15, change: -0.45, changePct: -1.99, volume: 35_000_000, marketCap: 94_000_000_000, sector: 'Technology' }
 ];
-

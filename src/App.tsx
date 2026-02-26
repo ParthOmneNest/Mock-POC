@@ -1,34 +1,36 @@
-import { lazy } from 'react'
-import './App.css'
+import { lazy, Suspense } from 'react';
+import './App.css';
 import { SuspenseBoundary } from './boundaries/SuspenseBoundary';
 import { CardGridSkeleton } from './skeletons/CardGridSkeleton';
 import { TableSkeleton } from './skeletons/TableSkeleton';
 import { useStockStore } from './store/useStockStore';
-// import { StockFilter } from './components/StockList';
 
-const StockList = lazy(function() {
-  return import('./components/StockList').then(function(module) {
-    return { default: module.StockList }; 
-  });
-});
+const StockList = lazy(() => import('./components/StockList').then(m => ({ default: m.StockList })));
+const HoldingsFeature = lazy(() => import('./features/holdings/HoldingsFeature'));
+
 function App() {
-    const allStocks = useStockStore(
-  function(s) { return s.allStocks; }
-);
+  const allStocks = useStockStore(s => s.allStocks);
+
   return (
-    <>
-        <SuspenseBoundary
+    <div className="app-container">
+      <Suspense fallback={<TableSkeleton rows={10} cols={8} title="Holdings" />}>
+        <HoldingsFeature />
+      </Suspense>
+
+      <hr style={{ margin: '40px 0', border: 'none', borderTop: '1px solid #E5E7EB' }} />
+
+      <h2 style={{ padding: '0 24px', color: '#1E3A8A' }}>Market Overview</h2>
+      <SuspenseBoundary
         fallback={
           <>
             <CardGridSkeleton count={allStocks.length || 3} />
-            <TableSkeleton rows={5} cols={6} title="Live Quotes" />
+            <TableSkeleton rows={5} cols={6} title="Stocks" />
           </>
         }
-        >
-        <StockList/>
+      >
+        <StockList />
       </SuspenseBoundary>
-
-    </>
+    </div>
   )
 }
 
