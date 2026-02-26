@@ -46,7 +46,7 @@ export const StockCard: React.FC<StockCardProps> = ({ stock }) => {
                                             addToWatchList(stock, lists.id)
                                         }
                                     }}>
-                                    {isAdded ? `present in ${lists.name}` : `Add to${lists.name} `}
+                                    {isAdded ? `Remove from  ${lists.name}` : `Add to ${lists.name} `}
                                 </button>
                             </div>
                         )

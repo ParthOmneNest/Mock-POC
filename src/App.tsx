@@ -4,9 +4,13 @@ import { SuspenseBoundary } from './boundaries/SuspenseBoundary';
 import { CardGridSkeleton } from './skeletons/CardGridSkeleton';
 import { TableSkeleton } from './skeletons/TableSkeleton';
 import { useStockStore } from './store/useStockStore';
-import { StockFilter } from './components/StockList';
+// import { StockFilter } from './components/StockList';
 
-
+const StockList = lazy(function() {
+  return import('./components/StockList').then(function(module) {
+    return { default: module.StockList }; 
+  });
+});
 function App() {
     const allStocks = useStockStore(
   function(s) { return s.allStocks; }
@@ -21,9 +25,9 @@ function App() {
           </>
         }
         >
-        <StockFilter/>
+        <StockList/>
       </SuspenseBoundary>
-      
+
     </>
   )
 }

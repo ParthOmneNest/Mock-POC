@@ -3,24 +3,27 @@ import { StockCard } from "./StockCard";
 
 import { useStockStore } from "../store/useStockStore";
 import { CreateWatchListForm } from './CreateWatchListForm';
+import { WatchlistDisplay } from './WatchListDisplay';
 
 
-export const StockFilter:React.FC=()=>{
-    const allStocks=useStockStore(s=>s.allStocks);
+export const StockList: React.FC = () => {
+    const allStocks = useStockStore(s => s.allStocks);
 
-    return(
-        <div style={{padding:'20px'}}>
+    return (
+        <div style={{ padding: '20px' }}>
             <div>
                 <h2>WatchList Management</h2>
-                <CreateWatchListForm/>
+                <CreateWatchListForm />
             </div>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16, marginBottom:24 }}>
-        {allStocks.slice(0, 6).map(function(stock) {
-            return (
-                <StockCard key={stock.id} stock={stock} />
-            );
-        })}
-      </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16, marginBottom: 24 }}>
+                {allStocks.slice(0, 6).map(function (stock) {
+                    return (
+                        <StockCard key={stock.id} stock={stock} />
+                    );
+                })}
+            </div>
+
+            <WatchlistDisplay/>
         </div>
     )
 }
