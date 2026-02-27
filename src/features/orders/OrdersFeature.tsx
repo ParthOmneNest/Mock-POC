@@ -7,39 +7,32 @@ export const OrdersFeature: React.FC = () => {
     const { orders, cancelOrder } = useOrderStore();
 
     const openOrders = orders.filter(o => o.status === 'OPEN');
-    const completedOrders = orders.filter(o => o.status !== 'OPEN');
+    const completedOrders = orders.filter(o => o.status !== 'OPEN').sort((a,b) => b.timestamp - a.timestamp);
 
     const renderStatus = (status: string) => {
-        let color = '#6B7280';
-        if (status === 'EXECUTED') color = '#10B981';
-        if (status === 'CANCELLED') color = '#EF4444';
-        if (status === 'OPEN') color = '#3B82F6';
+        let classes = 'bg-gray-100 text-gray-600';
+        if (status === 'EXECUTED') classes = 'bg-emerald-100 text-emerald-600';
+        if (status === 'CANCELLED') classes = 'bg-rose-100 text-rose-600';
+        if (status === 'OPEN') classes = 'bg-sky-100 text-sky-600';
 
         return (
-            <span style={{ 
-                color, 
-                fontWeight: 'bold', 
-                fontSize: '12px',
-                padding: '4px 8px',
-                backgroundColor: color + '1A',
-                borderRadius: '9999px'
-            }}>
+            <span className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${classes}`}>
                 {status}
             </span>
         );
     };
 
     return (
-        <div style={{ padding: '24px', backgroundColor: '#F9FAFB' }}>
-            <header style={{ marginBottom: '32px' }}>
-                <h1 style={{ color: '#1E3A8A', fontSize: '28px', fontWeight: 'bold', margin: 0 }}>Orders</h1>
-                <p style={{ color: '#6B7280', marginTop: '8px' }}>Track your pending and completed trades</p>
+        <div className="p-8 bg-gray-50 min-h-screen">
+            <header className="mb-8">
+                <h1 className="text-blue-900 text-3xl font-bold m-0">Orders</h1>
+                <p className="text-gray-500 mt-2">Track your pending and completed trades</p>
             </header>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <div className="flex flex-col gap-8">
                 {/* Open Orders Section */}
-                <div style={{ backgroundColor: '#fff', padding: '24px', borderRadius: '12px', boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1)' }}>
-                    <h2 style={{ fontSize: '18px', fontWeight: '600', color: '#1E3A8A', marginBottom: '20px' }}>Open Orders</h2>
+                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h2 className="text-xl font-semibold text-blue-900 mb-5">Open Orders</h2>
                     <DataTable<Order>
                         data={openOrders}
                         rowKey="id"
@@ -47,8 +40,8 @@ export const OrdersFeature: React.FC = () => {
                         pageSize={5}
                         columns={[
                             { key: 'timestamp', header: 'Time', render: (val) => new Date(val as number).toLocaleTimeString() },
-                            { key: 'symbol', header: 'Symbol', render: (val) => <span style={{ fontWeight: 600 }}>{val as string}</span> },
-                            { key: 'type', header: 'Type', render: (val) => <span style={{ color: val === 'BUY' ? '#10B981' : '#EF4444' }}>{val as string}</span> },
+                            { key: 'symbol', header: 'Symbol', render: (val) => <span className="font-bold text-gray-900">{val as string}</span> },
+                            { key: 'type', header: 'Type', render: (val) => <span className={`font-semibold ${val === 'BUY' ? 'text-emerald-600' : 'text-rose-600'}`}>{val as string}</span> },
                             { key: 'qty', header: 'Qty' },
                             { key: 'price', header: 'Limit Price', render: (val) => `$${(val as number).toFixed(2)}` },
                             { key: 'status', header: 'Status', render: (val) => renderStatus(val as string) },
@@ -58,7 +51,7 @@ export const OrdersFeature: React.FC = () => {
                                 render: (val) => (
                                     <button 
                                         onClick={() => cancelOrder(val as string)}
-                                        style={{ color: '#EF4444', border: 'none', background: 'none', cursor: 'pointer', fontSize: '13px' }}
+                                        className="text-rose-500 bg-transparent cursor-pointer text-sm font-semibold hover:text-rose-700 transition-colors uppercase border-none"
                                     >
                                         Cancel
                                     </button>
@@ -66,12 +59,12 @@ export const OrdersFeature: React.FC = () => {
                             }
                         ]}
                     />
-                    {openOrders.length === 0 && <p style={{ textAlign: 'center', color: '#6B7280', padding: '20px' }}>No pending orders</p>}
+                    {openOrders.length === 0 && <p className="text-center text-gray-400 py-10 font-medium">No pending orders found</p>}
                 </div>
 
                 {/* History Section */}
-                <div style={{ backgroundColor: '#fff', padding: '24px', borderRadius: '12px', boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1)' }}>
-                    <h2 style={{ fontSize: '18px', fontWeight: '600', color: '#111827', marginBottom: '20px' }}>Order History</h2>
+                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h2 className="text-xl font-semibold text-gray-900 mb-5">Order History</h2>
                     <DataTable<Order>
                         data={completedOrders}
                         rowKey="id"
@@ -79,8 +72,8 @@ export const OrdersFeature: React.FC = () => {
                         pageSize={10}
                         columns={[
                             { key: 'timestamp', header: 'Time', render: (val) => new Date(val as number).toLocaleTimeString() },
-                            { key: 'symbol', header: 'Symbol' },
-                            { key: 'type', header: 'Type' },
+                            { key: 'symbol', header: 'Symbol', render: (val) => <span className="font-semibold">{val as string}</span> },
+                            { key: 'type', header: 'Type', render: (val) => <span className={`font-medium ${val === 'BUY' ? 'text-emerald-600' : 'text-rose-600'}`}>{val as string}</span> },
                             { key: 'qty', header: 'Qty' },
                             { key: 'price', header: 'Exec Price', render: (val) => `$${(val as number).toFixed(2)}` },
                             { key: 'status', header: 'Status', render: (val) => renderStatus(val as string) }

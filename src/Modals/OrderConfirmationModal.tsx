@@ -7,72 +7,31 @@ export const OrderConfirmationModal: React.FC = () => {
     if (!showConfirmation || !executedOrder) return null;
 
     return (
-        <div style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex',
-            alignItems: 'center', justifyContent: 'center', zIndex: 10000,
-            backdropFilter: 'blur(4px)'
-        }}>
-            <div style={{
-                backgroundColor: 'white',
-                padding: '32px',
-                borderRadius: '16px',
-                width: '360px',
-                textAlign: 'center',
-                boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)'
-            }}>
-                <div style={{
-                    width: '64px',
-                    height: '64px',
-                    backgroundColor: '#DCFCE7',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    margin: '0 auto 20px',
-                    color: '#166534',
-                    fontSize: '32px'
-                }}>
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[10000] backdrop-blur-sm">
+            <div className="bg-white p-8 rounded-2xl w-[360px] text-center shadow-2xl">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5 text-green-800 text-3xl">
                     ✓
                 </div>
                 
-                <h2 style={{ margin: '0 0 8px 0', color: '#111827', fontSize: '24px' }}>Order Placed!</h2>
-                <p style={{ color: '#6B7280', margin: '0 0 24px 0' }}>
+                <h2 className="m-0 mb-2 text-gray-900 text-2xl font-bold">Order Placed!</h2>
+                <p className="text-gray-500 m-0 mb-6">
                     Your {executedOrder.executionType} {executedOrder.type} order for {executedOrder.symbol} has been placed successfully.
                 </p>
 
-                <div style={{ 
-                    backgroundColor: '#F3F4F6', 
-                    padding: '16px', 
-                    borderRadius: '12px', 
-                    marginBottom: '24px',
-                    textAlign: 'left'
-                }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                        <span style={{ color: '#6B7280' }}>Quantity</span>
-                        <span style={{ fontWeight: 'bold' }}>{executedOrder.qty}</span>
+                <div className="bg-gray-100 p-4 rounded-xl mb-6 text-left">
+                    <div className="flex justify-between mb-2">
+                        <span className="text-gray-500">Quantity</span>
+                        <span className="font-bold">{executedOrder.qty}</span>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span style={{ color: '#6B7280' }}>Price</span>
-                        <span style={{ fontWeight: 'bold' }}>${executedOrder.price.toFixed(2)}</span>
+                    <div className="flex justify-between">
+                        <span className="text-gray-500">Price</span>
+                        <span className="font-bold">${executedOrder.price.toFixed(2)}</span>
                     </div>
                 </div>
 
                 <button 
                     onClick={closeConfirmation}
-                    style={{
-                        width: '100%',
-                        backgroundColor: '#111827',
-                        color: 'white',
-                        padding: '12px',
-                        borderRadius: '8px',
-                        border: 'none',
-                        fontWeight: '600',
-                        cursor: 'pointer',
-                        transition: 'background-color 0.2s'
-                    }}
-                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#374151'}
-                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#111827'}
+                    className="w-full bg-gray-900 text-white p-3 rounded-lg font-semibold cursor-pointer transition-colors hover:bg-gray-700 border-none"
                 >
                     Done
                 </button>

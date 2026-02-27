@@ -125,28 +125,32 @@ function App() {
   }, [orders, allStocks, executeOrder, allHoldings, updateHoldings]);
 
   return (
-    <div className="app-container">
-      <Suspense fallback={<TableSkeleton rows={10} cols={8} title="Holdings" />}>
-        <HoldingsFeature />
-      </Suspense>
+    <div className="p-4 md:p-8 space-y-12 bg-gray-50 min-h-screen">
+      <div className="max-w-7xl mx-auto space-y-12">
+        <Suspense fallback={<TableSkeleton rows={10} cols={8} title="Holdings" />}>
+          <HoldingsFeature />
+        </Suspense>
 
-      <Suspense fallback={<TableSkeleton rows={5} cols={8} title="Orders" />}>
-        <OrdersFeature />
-      </Suspense>
+        <Suspense fallback={<TableSkeleton rows={5} cols={8} title="Orders" />}>
+          <OrdersFeature />
+        </Suspense>
 
-      <hr style={{ margin: '40px 0', border: 'none', borderTop: '1px solid #E5E7EB' }} />
+        <hr className="my-10 border-none border-t border-gray-200" />
 
-      <h2 style={{ padding: '0 24px', color: '#1E3A8A' }}>Market Overview</h2>
-      <SuspenseBoundary
-        fallback={
-          <>
-            <CardGridSkeleton count={allStocks.length || 3} />
-            <TableSkeleton rows={5} cols={6} title="Stocks" />
-          </>
-        }
-      >
-        <StockList />
-      </SuspenseBoundary>
+        <div>
+          <h2 className="px-6 text-2xl font-bold text-blue-900 mb-6 uppercase tracking-tight">Market Overview</h2>
+          <SuspenseBoundary
+            fallback={
+              <>
+                <CardGridSkeleton count={allStocks.length || 3} />
+                <TableSkeleton rows={5} cols={6} title="Stocks" />
+              </>
+            }
+          >
+            <StockList />
+          </SuspenseBoundary>
+        </div>
+      </div>
 
       <OrderConfirmationModal />
       <SellModal />

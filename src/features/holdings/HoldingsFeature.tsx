@@ -3,15 +3,12 @@ import { DataTable } from '../../components/DataTable';
 import { useHoldingStore } from '../../store/useHoldingStore';
 import type { Holding } from '../../types/stock.types';
 
-
-
 function pnlCell(value: number, suffix: string = ''): React.ReactNode {
   const isPositive = value >= 0;
-  const textColour = isPositive ? '#166534' : '#991B1B';
   const prefix = isPositive ? '+' : '';
   const currencySign = suffix === '%' ? '' : '$';
   return (
-    <span style={{ color: textColour, fontWeight: 'bold' }}>
+    <span className={`font-bold ${isPositive ? 'text-emerald-700' : 'text-rose-700'}`}>
       {prefix}{currencySign}{value.toFixed(2)}{suffix}
     </span>
   );
@@ -20,17 +17,15 @@ function pnlCell(value: number, suffix: string = ''): React.ReactNode {
 const HoldingsFeature: React.FC = () => {
   const { allHoldings } = useHoldingStore();
 
-
-
   return (
-    <div style={{ padding: '24px', backgroundColor: '#F9FAFB', minHeight: '100vh' }}>
-      <header style={{ marginBottom: '32px' }}>
-        <h1 style={{ color: '#1E3A8A', fontSize: '28px', fontWeight: 'bold', margin: 0 }}>Portfolio Holdings</h1>
-        <p style={{ color: '#6B7280', marginTop: '8px' }}>Manage and track your investments performance</p>
+    <div className="p-8 bg-gray-50 rounded-2xl shadow-inner mb-12">
+      <header className="mb-8 pl-2">
+        <h1 className="text-blue-900 text-3xl font-black m-0 tracking-tight uppercase">Portfolio Holdings</h1>
+        <p className="text-gray-500 mt-2 font-medium">Manage and track your investments performance</p>
       </header>
 
-      <div style={{ backgroundColor: '#fff', padding: '16px', borderRadius: '12px', boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1)' }}>
-        <h2 style={{ fontSize: '18px', fontWeight: '600', color: '#374151', marginBottom: '16px' }}>Current Holdings</h2>
+      <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <h2 className="text-xl font-bold text-gray-800 mb-6 px-2 border-l-4 border-blue-600">Current Holdings</h2>
         <DataTable<Holding>
           data={allHoldings}
           rowKey="id"
@@ -39,7 +34,7 @@ const HoldingsFeature: React.FC = () => {
           enableInfiniteScroll={true}
           columns={[
             { key: 'symbol', header: 'Stocks Owned', sortable: true, 
-              render: (value) => <span style={{ fontWeight: '600' }}>{String(value)}</span> 
+              render: (value) => <span className="font-bold text-gray-900">{String(value)}</span> 
             },
             { key: 'qty', header: 'Qty', sortable: true },
             {

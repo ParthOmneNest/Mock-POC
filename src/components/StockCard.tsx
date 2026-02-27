@@ -37,18 +37,10 @@ export const StockCard: React.FC<StockCardProps> = ({ stock, onBuy }) => {
         return () => clearTimeout(timer);
     }, [stock.price]);
 
-    const flashStyle: React.CSSProperties = {
-        transition: 'all 0.3s ease',
-        backgroundColor: priceFlash === 'up' ? '#D1FAE5' : priceFlash === 'down' ? '#FEE2E2' : 'transparent',
-        padding: '2px 6px',
-        borderRadius: '4px',
-        display: 'inline-block'
-    };
-
     return (
-        <div style={{ border: '2px solid black', padding: '16px', borderRadius: '8px', backgroundColor: 'white' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, fontSize: '18px' }}>
+        <div className="border-2 border-black p-4 rounded-lg bg-white relative">
+            <div className="flex justify-between items-start mb-3">
+                <h3 className="m-0 text-lg font-bold text-gray-900 border-none">
                     {stock.symbol}
                 </h3>
                 <button
@@ -56,25 +48,18 @@ export const StockCard: React.FC<StockCardProps> = ({ stock, onBuy }) => {
                         e.stopPropagation();
                         setShowOptions(!showOptions);
                     }}
-                    style={{ fontSize: '11px', cursor: 'pointer' }}
+                    className="text-[10px] uppercase tracking-wider font-bold cursor-pointer bg-gray-50 border border-gray-200 px-2 py-1 rounded hover:bg-gray-100"
                 >
                     {showOptions ? '× Close' : '+ Watchlist'}
                 </button>
             </div>
 
             {showOptions &&
-                <div style={{ 
-                    position: 'absolute', 
-                    backgroundColor: 'white', 
-                    border: '1px solid black', 
-                    zIndex: 10,
-                    padding: '8px',
-                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
-                }}>
+                <div className="absolute top-10 right-4 bg-white border border-gray-200 z-10 p-2 shadow-xl rounded-md min-w-[140px]">
                     {watchLists.map((list) => {
                         const isAdded = list.stocks.some((s) => s.id === stock.id);
                         return (
-                            <div key={list.id} style={{ marginBottom: '4px' }}>
+                            <div key={list.id} className="mb-1">
                                 <button
                                     onClick={(e) => {
                                         e.stopPropagation();
@@ -84,7 +69,7 @@ export const StockCard: React.FC<StockCardProps> = ({ stock, onBuy }) => {
                                             addToWatchList(stock, list.id);
                                         }
                                     }}
-                                    style={{ width: '100%', textAlign: 'left', cursor: 'pointer', fontSize: '12px' }}
+                                    className="w-full text-left cursor-pointer text-[11px] p-2 hover:bg-gray-50 rounded transition-colors font-medium border-none bg-transparent"
                                 >
                                     {isAdded ? `Remove from ${list.name}` : `Add to ${list.name}`}
                                 </button>
@@ -94,55 +79,34 @@ export const StockCard: React.FC<StockCardProps> = ({ stock, onBuy }) => {
                 </div>
             }
 
-            <div style={{ marginBottom: '12px' }}>
-                <div style={{ fontSize: '12px', color: '#6B7280', marginBottom: '4px' }}>{stock.name}</div>
-                <span style={flashStyle}>
-                    <strong style={{ fontSize: '24px' }}>${stock.price.toFixed(2)}</strong>
-                </span>
-                <span style={{ 
-                    marginLeft: '8px', 
-                    color: isPositive ? '#10B981' : '#EF4444',
-                    fontSize: '14px',
-                    fontWeight: 600
-                }}>
-                    {isPositive ? '▲' : '▼'} {Math.abs(stock.changePct).toFixed(2)}%
-                </span>
+            <div className="mb-3">
+                <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-tighter mb-1">{stock.name}</div>
+                <div className="flex items-baseline">
+                    <span className={`transition-all duration-300 px-1 rounded ${
+                        priceFlash === 'up' ? 'bg-emerald-100' : priceFlash === 'down' ? 'bg-rose-100' : 'bg-transparent'
+                    }`}>
+                        <strong className="text-2xl font-black text-gray-900 border-none">${stock.price.toFixed(2)}</strong>
+                    </span>
+                    <span className={`ml-2 text-sm font-bold ${isPositive ? 'text-emerald-500' : 'text-rose-500'}`}>
+                        {isPositive ? '▲' : '▼'} {Math.abs(stock.changePct).toFixed(2)}%
+                    </span>
+                </div>
             </div>
 
-            <div style={{ marginBottom: '16px' }}>
-                <small style={{ color: '#6B7280', display: 'block' }}>Sector: {stock.sector}</small>
+            <div className="mb-4">
+                <small className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">{stock.sector}</small>
             </div>
 
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div className="flex gap-2">
                 <button 
-                    style={{
-                        flex: 1,
-                        backgroundColor: '#10b981', 
-                        color: 'white',
-                        borderRadius: '4px',
-                        padding: '10px',
-                        fontSize: '14px',
-                        fontWeight: 'bold',
-                        cursor: 'pointer',
-                        border: 'none'
-                    }}
+                    className="flex-1 bg-emerald-500 text-white rounded p-2.5 text-xs font-black cursor-pointer border-none hover:bg-emerald-600 transition-colors uppercase tracking-widest"
                     onClick={() => onBuy(stock)}
                 >
                     BUY
                 </button>
 
                 <button 
-                    style={{
-                        flex: 1,
-                        backgroundColor: '#ef4444', 
-                        color: 'white',
-                        borderRadius: '4px',
-                        padding: '10px',
-                        fontSize: '14px',
-                        fontWeight: 'bold',
-                        cursor: 'pointer',
-                        border: 'none'
-                    }}
+                    className="flex-1 bg-rose-500 text-white rounded p-2.5 text-xs font-black cursor-pointer border-none hover:bg-rose-600 transition-colors uppercase tracking-widest"
                     onClick={() => openSellModal(stock)}
                 >
                     SELL

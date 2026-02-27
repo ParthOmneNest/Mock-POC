@@ -37,69 +37,62 @@ export const SellModal: React.FC = () => {
     };
 
     return (
-        <div style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex',
-            alignItems: 'center', justifyContent: 'center', zIndex: 9999
-        }}>
-            <div style={{ backgroundColor: 'white', padding: '20px', border: '2px solid black', width: '300px' }}>
-                <div style={{ marginBottom: '15px' }}>
-                    <div style={{ fontWeight: 'bold', fontSize: '18px', color: '#ef4444' }}>SELL {activeStock.symbol}</div>
-                    <div style={{ fontSize: '12px' }}>Balance: {maxQty} shares</div>
-                    <div style={{ fontSize: '12px' }}>Market Price: ${activeStock.price}</div>
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]">
+            <div className="bg-white p-5 border-2 border-black w-[300px]">
+                <div className="mb-4">
+                    <div className="font-bold text-lg text-red-500">SELL {activeStock.symbol}</div>
+                    <div className="text-xs text-gray-600">Balance: {maxQty} shares</div>
+                    <div className="text-xs text-gray-600">Market Price: ${activeStock.price}</div>
                 </div>
 
-                <div style={{ display: 'flex', marginBottom: '10px', gap: '5px' }}>
+                <div className="flex mb-2.5 gap-1.5">
                     <button
                         onClick={() => setSellType('MARKET')}
-                        style={{
-                            flex: 1, padding: '5px', cursor: 'pointer',
-                            background: sellType === 'MARKET' ? '#ef4444' : '#fff',
-                            color: sellType === 'MARKET' ? '#fff' : '#000'
-                        }}
+                        className={`flex-1 p-1.5 cursor-pointer border ${
+                            sellType === 'MARKET' ? 'bg-red-500 text-white border-red-500' : 'bg-white text-black border-black'
+                        }`}
                     >Market</button>
                     <button
                         onClick={() => setSellType('LIMIT')}
-                        style={{
-                            flex: 1, padding: '5px', cursor: 'pointer',
-                            background: sellType === 'LIMIT' ? '#ef4444' : '#fff',
-                            color: sellType === 'LIMIT' ? '#fff' : '#000'
-                        }}
+                        className={`flex-1 p-1.5 cursor-pointer border ${
+                            sellType === 'LIMIT' ? 'bg-red-500 text-white border-red-500' : 'bg-white text-black border-black'
+                        }`}
                     >Limit</button>
                 </div>
 
-                <div style={{ marginBottom: '10px' }}>
-                    <label style={{ fontSize: '11px', display: 'block' }}>QTY</label>
+                <div className="mb-2.5">
+                    <label className="text-[11px] block text-gray-600">QTY</label>
                     <input
                         type="number"
                         value={qty}
                         max={maxQty}
                         min={1}
                         onChange={(e) => setQty(Number(e.target.value))}
-                        style={{ width: '100%', padding: '5px', border: '1px solid #000' }}
+                        className="w-full p-1.5 border border-black outline-none"
                     />
                 </div>
-                <div style={{ marginBottom: '10px' }}>
-                    <label style={{ fontSize: '11px', display: 'block' }}>PRICE</label>
+                <div className="mb-2.5">
+                    <label className="text-[11px] block text-gray-600">PRICE</label>
                     <input
                         type="number"
                         disabled={sellType === 'MARKET'}
                         value={sellType === 'MARKET' ? activeStock.price : limitPrice}
                         onChange={(e) => setLimitPrice(Number(e.target.value))}
-                        style={{
-                            width: '100%', padding: '5px', border: '1px solid #000',
-                            backgroundColor: sellType === 'MARKET' ? '#f0f0f0' : '#fff'
-                        }}
+                        className={`w-full p-1.5 border border-black outline-none ${
+                            sellType === 'MARKET' ? 'bg-gray-100 text-gray-500' : 'bg-white'
+                        }`}
                     />
                 </div>
 
-                <div style={{ display: 'flex', gap: '10px' }}>
-                    <button onClick={closeSellModal} style={{ flex: 1, cursor: 'pointer' }}>Close</button>
-                    <button style={{
-                        flex: 1, backgroundColor: '#ef4444', color: 'white',
-                        borderRadius: '4px', padding: '10px 20px',
-                        fontSize: '14px', cursor: 'pointer', border: 'none'
-                    }}
+                <div className="flex gap-2.5 mt-4">
+                    <button 
+                        onClick={closeSellModal} 
+                        className="flex-1 cursor-pointer bg-white border border-black p-2 rounded hover:bg-gray-50 transition-colors"
+                    >
+                        Close
+                    </button>
+                    <button 
+                        className="flex-1 bg-red-500 text-white rounded p-2 text-sm font-semibold cursor-pointer border-none hover:bg-red-600 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-colors"
                         onClick={handleSell}
                         disabled={maxQty === 0}
                     >
