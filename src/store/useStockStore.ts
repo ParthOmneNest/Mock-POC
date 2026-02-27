@@ -15,7 +15,8 @@ interface StockStore {
     // adding and removing from watchlist actions
     createWatchList: (name: string) => void,
     addToWatchList: (stock: Stock, id: string) => void,
-    removeFromWatchList: (stockId: string, listId: string) => void,
+    removeFromWatchList: (stockId: string, listId: string) => void;
+    updateStockPrices: (priceUpdates: Record<string, number>) => void;
     renameWatchList: (id: string, newName: string) => void;
     deleteWatchList: (id: string) => void;
 }
@@ -86,6 +87,20 @@ export const useStockStore = create<StockStore>(function (set) {
                 };
             });
         },
-
+        updateStockPrices: (priceUpdates) => 
+            set((state) => ({
+                allStocks: state.allStocks.map(stock => {
+                    const newPrice = priceUpdates[stock.id];
+                    if (newPrice !== undefined) {
+                        // We use a simplified change calculation for this POC
+                        // Assuming the 'change' should reflect latest movement
+                        const oldPrice = stock.price;
+                        const change = newPrice - oldPrice;
+                        const changePct = (change / oldPrice) * 100;
+                        return { ...stock, price: newPrice, change, changePct };
+                    }
+                    return stock;
+                })
+            })),
     }
 })

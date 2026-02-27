@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { useBuyModalStore } from "../store/useBuyModalStore"
+import { useBuyModalStore } from "../store/useBuyModalStore";
+import { useOrderModalStore } from "../store/useOrderModalStore";
+import { useOrderStore } from "../store/useOrderStore";
 
 export const BuyModal: React.FC = () => {
     const { activeStock, closeBuyModal } = useBuyModalStore();
@@ -8,9 +10,20 @@ export const BuyModal: React.FC = () => {
     const [buyType, setBuyType] = useState<'MARKET' | 'LIMIT'>('MARKET');
     const [limitPrice, setLimitPrice] = useState<number>(activeStock?.price || 0);
 
+    const { placeOrder } = useOrderStore();
+    const { openConfirmation } = useOrderModalStore();
+
     if (!activeStock) return null;
+
     const handleBuy = () => {
-        window.alert(`Success bought ${qty} shares of ${activeStock.symbol}`)
+        const order = placeOrder(
+            activeStock, 
+            qty, 
+            'BUY', 
+            buyType, 
+            buyType === 'LIMIT' ? limitPrice : undefined
+        );
+        openConfirmation(order);
         closeBuyModal();
     }
 
