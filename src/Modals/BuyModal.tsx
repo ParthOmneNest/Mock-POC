@@ -28,7 +28,7 @@ export const BuyModal: React.FC = () => {
     }
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-9999">
             <div className="bg-white p-5 border-2 border-black w-[300px]">
                 <div className="mb-4">
                     <div className="font-bold text-lg">{activeStock.symbol}</div>

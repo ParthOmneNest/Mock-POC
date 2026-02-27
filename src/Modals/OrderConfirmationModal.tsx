@@ -7,7 +7,7 @@ export const OrderConfirmationModal: React.FC = () => {
     if (!showConfirmation || !executedOrder) return null;
 
     return (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[10000] backdrop-blur-sm">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-10000 backdrop-blur-sm">
             <div className="bg-white p-8 rounded-2xl w-[360px] text-center shadow-2xl">
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5 text-green-800 text-3xl">
                     ✓
