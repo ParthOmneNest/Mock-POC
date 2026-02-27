@@ -4,8 +4,9 @@ import { useShallow } from "zustand/shallow";
 import { useState } from "react";
 interface StockCardProps {
     stock: Stock;
+    onBuy:(stock:Stock)=>void
 }
-export const StockCard: React.FC<StockCardProps> = ({ stock }) => {
+export const StockCard: React.FC<StockCardProps> = ({ stock,onBuy }) => {
     const { watchLists, addToWatchList, removeFromWatchList } = useStockStore(
         useShallow((state) => ({
             watchLists: state.watchLists,
@@ -73,6 +74,42 @@ export const StockCard: React.FC<StockCardProps> = ({ stock }) => {
             <small style={{ color: '#6B7280' }}>
                 Sector: {stock.sector}
             </small>
+            <div style={{
+                display: 'flex',
+                gap: '12px',
+                padding: '10px',
+                width: '100%',
+                maxWidth: '300px' // Limits width like a trading sidebar
+            }}>
+                <button style={{
+                    flex: 1,
+                    backgroundColor: '#10b981', 
+                    color: 'white',
+                    borderRadius: '4px',
+                    padding: '10px 20px',
+                    fontSize: '14px',
+                    cursor: 'pointer',
+                }}
+                onClick={()=>onBuy(stock)}
+                >
+                    BUY
+                </button>
+
+                <button style={{
+                    flex: 1,
+                    backgroundColor: '#ef4444', 
+                    color: 'white',
+                    borderRadius: '4px',
+                    padding: '10px 20px',
+                    fontSize: '14px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                }}
+                onClick={()=>window.alert(`Order placed: Selling ${stock.symbol} `)}
+                >
+                    SELL
+                </button>
+            </div>
         </div>
     )
 

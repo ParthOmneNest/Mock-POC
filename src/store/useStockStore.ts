@@ -38,7 +38,6 @@ export const useStockStore = create<StockStore>(function (set) {
 
                 const newLists = state.watchLists.map(function (lists) {
                     if (lists.id === id) {
-                        // one stock only present in 1 one watchlist
                         const alreadyIn = lists.stocks.some(function (s) {
                             return s.id === stock.id;
                         });
